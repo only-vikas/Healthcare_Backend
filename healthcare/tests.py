@@ -8,6 +8,16 @@ from rest_framework.test import APITestCase
 class EndToEndHealthcareIntegrationTests(APITestCase):
     """Simulates a complete API client flow across auth, patients, doctors, and mappings."""
 
+    def test_api_root_returns_endpoint_directory(self):
+        self.assertEqual(reverse("api-root"), "/")
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["service"], "Healthcare Backend API")
+        self.assertIn("endpoints", response.data)
+        self.assertIn("patients", response.data["endpoints"])
+        self.assertIn("doctors", response.data["endpoints"])
+        self.assertIn("mappings", response.data["endpoints"])
+
     def test_full_healthcare_api_journey_and_cascade(self):
         # 1. Register a new user
         reg_res = self.client.post(

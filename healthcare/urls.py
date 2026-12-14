@@ -3,9 +3,10 @@
 from django.contrib import admin
 from django.urls import include, path
 
-from healthcare.views import HealthCheckView
+from healthcare.views import ApiRootView, HealthCheckView
 
 urlpatterns = [
+    path("", ApiRootView.as_view(), name="api-root"),
     path("admin/", admin.site.urls),
     path("api/health/", HealthCheckView.as_view(), name="health-check"),
     path("api/auth/", include("accounts.urls")),

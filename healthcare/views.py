@@ -7,9 +7,38 @@ from django.http import JsonResponse
 from rest_framework import status
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
+from rest_framework.reverse import reverse
 from rest_framework.views import APIView
 
 logger = logging.getLogger(__name__)
+
+
+class ApiRootView(APIView):
+    """Service overview and discoverable API endpoint directory."""
+
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def get(self, request):
+        return Response(
+            {
+                "service": "Healthcare Backend API",
+                "status": "running",
+                "endpoints": {
+                    "health": reverse("health-check", request=request),
+                    "auth": {
+                        "register": reverse("auth-register", request=request),
+                        "login": reverse("auth-login", request=request),
+                        "token_refresh": reverse("auth-token-refresh", request=request),
+                        "profile": reverse("auth-profile", request=request),
+                    },
+                    "patients": reverse("patient-list", request=request),
+                    "doctors": reverse("doctor-list", request=request),
+                    "mappings": reverse("mapping-list-create", request=request),
+                },
+            },
+            status=status.HTTP_200_OK,
+        )
 
 
 class HealthCheckView(APIView):
