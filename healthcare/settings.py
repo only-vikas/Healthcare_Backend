@@ -62,6 +62,7 @@ INSTALLED_APPS = [
     "corsheaders",
     # Local apps
     "accounts",
+    "patients",
 ]
 
 MIDDLEWARE = [
