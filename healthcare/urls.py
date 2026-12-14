@@ -1,0 +1,15 @@
+"""URL configuration for healthcare project."""
+
+from django.contrib import admin
+from django.urls import include, path
+
+from healthcare.views import HealthCheckView
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("api/health/", HealthCheckView.as_view(), name="health-check"),
+    path("api/auth/", include("accounts.urls")),
+]
+
+handler404 = "healthcare.views.json_404_handler"
+handler500 = "healthcare.views.json_500_handler"
