@@ -114,6 +114,13 @@ Authorization: Bearer <access_token>
 | `GET` | `/api/mappings/<patient_id>/` | JWT | Get all doctors assigned to a specific patient |
 | `DELETE` | `/api/mappings/<id>/` | JWT | Remove a doctor from a patient by mapping ID |
 
+## API Previews
+
+| 1. API Root (`GET /`) | 2. Register (`/api/auth/register/`) | 3. Token Refresh (`/api/auth/token/refresh/`) | 4. Profile (`GET /api/auth/me/`) |
+| :---: | :---: | :---: | :---: |
+| ![API Root](docs/screenshots/api-root.jpg) | ![Register Endpoint](docs/screenshots/auth-register.png) | ![Token Refresh Endpoint](docs/screenshots/auth-token-refresh.png) | ![Profile Endpoint](docs/screenshots/auth-profile.png) |
+| **Service Directory:** Returns `HTTP 200 OK` with live service health status and clickable URLs for auth, patients, doctors, and mappings endpoints. | **Account Creation:** Accepts `POST` (`name`, `email`, `password`) to register a new user and issue JWT tokens; rejects `GET` requests with structured `405` JSON error details. | **JWT Renewal:** Accepts a `POST` `refresh` token (via raw JSON or HTML form) to mint a new `access` token while blocking unsupported `GET` requests with `405` JSON. | **Auth Protection:** Guards user profile access with `Bearer` JWT authentication, returning `HTTP 401 Unauthorized` and a normalized JSON error when unauthenticated. |
+
 ## Running Tests
 
 Run the full automated unit and integration test suite against PostgreSQL:
