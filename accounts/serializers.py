@@ -45,9 +45,10 @@ class RegisterSerializer(serializers.ModelSerializer):
         return normalized
 
     def validate_password(self, value: str) -> str:
+        initial = self.initial_data if isinstance(self.initial_data, dict) else {}
         provisional_user = User(
-            name=str(self.initial_data.get("name", "")).strip(),
-            email=str(self.initial_data.get("email", "")).strip().lower(),
+            name=str(initial.get("name", "")).strip(),
+            email=str(initial.get("email", "")).strip().lower(),
         )
         validate_password(value, user=provisional_user)
         return value

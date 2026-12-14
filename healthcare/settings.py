@@ -6,6 +6,7 @@ environment variables.
 """
 
 import os
+import sys
 from datetime import timedelta
 from pathlib import Path
 
@@ -192,7 +193,14 @@ if not DEBUG:
     CSRF_COOKIE_SECURE = True
     SECURE_CONTENT_TYPE_NOSNIFF = True
     X_FRAME_OPTIONS = "DENY"
-    SECURE_SSL_REDIRECT = _get_bool_env("DJANGO_SECURE_SSL_REDIRECT", default=False)
+    SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_SECURE_HSTS_SECONDS", 31536000))
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+    SECURE_SSL_REDIRECT = _get_bool_env(
+        "DJANGO_SECURE_SSL_REDIRECT",
+        default=("test" not in sys.argv),
+    )
+    SECURE_REDIRECT_EXEMPT = [r"^api/health/?$"]
 
 
 LOGGING = {
