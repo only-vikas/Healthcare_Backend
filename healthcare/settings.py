@@ -64,6 +64,7 @@ INSTALLED_APPS = [
     "accounts",
     "patients",
     "doctors",
+    "mappings",
 ]
 
 MIDDLEWARE = [
